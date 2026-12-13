@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Submenu</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 2rem 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+
+    .btn-toggle {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .btn-toggle:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      padding: 0.25rem 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    /* Submenu Grid */
+    .submenu-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .submenu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+
+    .submenu-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .submenu-link {
+      text-decoration: none;
+      color: var(--text);
+      flex-grow: 1;
+    }
+
+    .submenu-title {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+
+    .submenu-desc {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Add New File Form (Hidden unless Edit Mode is active) */
+    .edit-panel {
+      display: none;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .edit-panel.active {
+      display: block;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.875rem;
+    }
+
+    input:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    .edit-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Pages & Submenu</h1>
+      <button class="btn-toggle" id="toggleEditBtn">Edit Menu</button>
+    </header>
+
+    <!-- Submenu items render here -->
+    <ul class="submenu-list" id="submenuList"></ul>
+
+    <!-- In-Browser Editor Panel -->
+    <div class="edit-panel" id="editPanel">
+      <div class="form-row">
+        <input type="text" id="pageTitle" placeholder="Page Title (e.g., About Us)" />
+        <input type="text" id="pageFile" placeholder="File Path (e.g., about.html)" />
+      </div>
+      <div class="form-row" style="grid-template-columns: 1fr;">
+        <input type="text" id="pageDesc" placeholder="Short description (optional)" />
+      </div>
+      <div class="edit-actions">
+        <span class="hint">Tip: You can also edit <code>defaultMenuItems</code> directly in this HTML file.</span>
+        <div>
+          <button class="btn-toggle" id="resetBtn" title="Reset to code defaults">Reset</button>
+          <button class="btn-primary" id="addBtn">+ Add Page</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PERMANENT MENU ITEMS
+    // Add or edit your HTML files here to make them permanent in the file:
+    // =========================================================================
+    const defaultMenuItems = [
+      { title: "Home", file: "index.html", desc: "Main landing page" },
+      { title: "About", file: "about.html", desc: "Project overview and info" },
+      { title: "Contact", file: "contact.html", desc: "Get in touch" }
+    ];
+
+    // =========================================================================
+    // 2. MENU RENDERING & IN-BROWSER EDIT LOGIC (No need to edit below)
+    // =========================================================================
+    const STORAGE_KEY = "custom_html_submenu_v1";
+    let menuItems = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [...defaultMenuItems];
+    let isEditMode = false;
+
+    const submenuList = document.getElementById("submenuList");
+    const editPanel = document.getElementById("editPanel");
+    const toggleEditBtn = document.getElementById("toggleEditBtn");
+
+    function renderMenu() {
+      submenuList.innerHTML = "";
+
+      menuItems.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.className = "submenu-item";
+
+        li.innerHTML = `
+          <a class="submenu-link" href="${item.file}">
+            <span class="submenu-title">${item.title}</span>
+            ${item.desc ? `<span class="submenu-desc">${item.desc}</span>` : ""}
+          </a>
+          ${isEditMode ? `<button class="btn-danger" onclick="removeItem(${index})">Remove</button>` : ""}
+        `;
+
+        submenuList.appendChild(li);
+      });
+    }
+
+    function saveMenu() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
+      renderMenu();
+    }
+
+    window.removeItem = function(index) {
+      menuItems.splice(index, 1);
+      saveMenu();
+    };
+
+    toggleEditBtn.addEventListener("click", () => {
+      isEditMode = !isEditMode;
+      editPanel.classList.toggle("active", isEditMode);
+      toggleEditBtn.textContent = isEditMode ? "Done" : "Edit Menu";
+      renderMenu();
+    });
+
+    document.getElementById("addBtn").addEventListener("click", () => {
+      const titleInput = document.getElementById("pageTitle");
+      const fileInput = document.getElementById("pageFile");
+      const descInput = document.getElementById("pageDesc");
+
+      const title = titleInput.value.trim();
+      const file = fileInput.value.trim();
+      const desc = descInput.value.trim();
+
+      if (!title || !file) {
+        alert("Please enter both a Page Title and a File Path.");
+        return;
+      }
+
+      menuItems.push({ title, file, desc });
+      saveMenu();
+
+      titleInput.value = "";
+      fileInput.value = "";
+      descInput.value = "";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Reset menu back to the hardcoded list inside submenu.html?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        menuItems = [...defaultMenuItems];
+        renderMenu();
+      }
+    });
+
+    // Initial render
+    renderMenu();
+  </script>
+</body>
+</html>
