@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Picture Labels Main Menu</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f8;
+      color: #1f2937;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #111827;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: #6b7280;
+    }
+
+    /* Two-column layout */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .column {
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    }
+
+    .column h2 {
+      font-size: 1.25rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #e5e7eb;
+      text-align: center;
+    }
+
+    .bm-header {
+      color: #0284c7;
+    }
+
+    .zh-header {
+      color: #dc2626;
+    }
+
+    .slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .slot-link {
+      display: flex;
+      align-items: center;
+      padding: 0.875rem 1rem;
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #374151;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .slot-link:hover {
+      background-color: #f3f4f6;
+      border-color: #9ca3af;
+      transform: translateY(-1px);
+    }
+
+    .slot-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-right: 0.875rem;
+      color: #ffffff;
+    }
+
+    .bm-column .slot-number {
+      background-color: #0284c7;
+    }
+
+    .zh-column .slot-number {
+      background-color: #dc2626;
+    }
+
+    /* Mobile responsiveness: stacks columns on small screens */
+    @media (max-width: 768px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Menu Utama / 主菜单</h1>
+    </header>
+
+    <div class="menu-grid">
+      
+      <!-- LEFT SIDE: BAHASA VERSION (10 SLOTS) -->
+      <section class="column bm-column">
+        <h2 class="bm-header">Bahasa Melayu</h2>
+        <div class="slot-list">
+          <a href="Badan-saya-student.html" class="slot-link"><span class="slot-number">1</span> Badan Saya</a>
+          <a href="kepala-saya-student.html" class="slot-link"><span class="slot-number">2</span> Kepala Saya</a>
+          <a href="pakaian-lelaki-student.html" class="slot-link"><span class="slot-number">3</span> Pakaian Lelaki</a>
+          <a href="pakaian-perempuan-student.html" class="slot-link"><span class="slot-number">4</span> Pakaian Perempuan</a>
+          <a href="perasaan-student.html" class="slot-link"><span class="slot-number">5</span> Perasaan</a>
+          <a href="kata-kerja-student.html" class="slot-link"><span class="slot-number">6</span> Kata Kerja</a>
+          <a href="alat-tulis-student.html" class="slot-link"><span class="slot-number">7</span> Alat Tulis</a>
+          <a href="dapur-student.html" class="slot-link"><span class="slot-number">8</span> Bilik Dapur</a>
+          <a href="bilik-tidur-student.html" class="slot-link"><span class="slot-number">9</span> Bilik Tidur</a>
+          <a href="bilik-air-student.html" class="slot-link"><span class="slot-number">10</span> Bilik Air</a>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDE: CHINESE VERSION (10 SLOTS) -->
+      <section class="column zh-column">
+        <h2 class="zh-header">中文 (Chinese)</h2>
+        <div class="slot-list">
+          <a href="cbody-student.html" class="slot-link"><span class="slot-number">1</span> 身体</a>
+          <a href="chead-student.html" class="slot-link"><span class="slot-number">2</span> 头</a>
+          <a href="cboy-wear-student.html" class="slot-link"><span class="slot-number">3</span> 男童服装</a>
+          <a href="cgirl-wear-student.html" class="slot-link"><span class="slot-number">4</span> 女童服装</a>
+          <a href="cfeelings-student.html" class="slot-link"><span class="slot-number">5</span> 感受与情绪</a>
+          <a href="caction-student.html" class="slot-link"><span class="slot-number">6</span> 操作</a>
+          <a href="cstationery-student.html" class="slot-link"><span class="slot-number">7</span> 静止的</a>
+          <a href="ckitchen-student.html" class="slot-link"><span class="slot-number">8</span> 厨房</a>
+          <a href="cbedroom-student.html" class="slot-link"><span class="slot-number">9</span> 卧室</a>
+          <a href="cbathroom-student.html" class="slot-link"><span class="slot-number">10</span> 浴室</a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+</body>
+</html>
